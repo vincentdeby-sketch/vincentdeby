@@ -542,6 +542,46 @@ Je ne me contente pas de les transmettre au notaire. Je lis les procès-verbaux 
 
 Pour le reste du dossier, voir aussi [la liste des diagnostics obligatoires](/actualites/diagnostics-obligatoires-vente-appartement). Si vous préparez une vente, [je vous aide à constituer le dossier](/formulaire).`,
   },
+  {
+    slug: "prix-rue-de-silly-boulogne-billancourt",
+    category: "Marché",
+    date: "2027-01-18T06:00:00Z",
+    title: "Rue de Silly à Boulogne : ce que disent 112 ventes",
+    excerpt:
+      "112 appartements vendus rue de Silly en 2024 et 2025. Prix médian : 8 028 € le m². Les grands s'y vendent moins cher au m² que les petits, et ce n'est pas le cas dans toute la ville.",
+    content: `La rue de Silly traverse une bonne partie de Boulogne. J'ai repris toutes les ventes d'appartements qui y ont été enregistrées en 2024 et en 2025, soit 112 ventes. Voici ce qu'on y lit, et ce qu'on n'y lit pas.
+
+## Le prix au mètre carré
+
+La moitié des appartements s'est vendue au-dessus de 8 028 € le m², l'autre moitié en dessous. À l'échelle de Boulogne, sur la même période, ce prix médian est de 8 253 €. La rue est donc un peu sous la ville.
+
+Si l'on met de côté le quart le moins cher et le quart le plus cher, les ventes se tiennent entre 7 213 et 9 135 € le m². Sur un 50 m², cela fait 96 000 € d'écart. Deux appartements de la même rue, avec la même surface, peuvent donc avoir des prix très différents.
+
+## Petits et grands appartements
+
+- Une pièce : 8 830 € le m² (23 ventes)
+- Deux pièces : 7 826 € (37 ventes)
+- Trois pièces : 8 194 € (30 ventes)
+- Quatre pièces : 7 124 € (16 ventes)
+
+Le chiffre des quatre pièces m'a surpris. Dans l'ensemble de la ville, ils se vendent à 8 465 € le m² en prix médian, plus cher que les deux et trois pièces. Avec 16 ventes seulement, je ne tirerais pas de règle générale. Il suffit de quelques appartements à rénover pour faire baisser la médiane.
+
+## Entre 2024 et 2025
+
+Le prix médian de la rue est passé de 7 920 à 8 206 € le m². Je ne parle pas de hausse pour autant. Avec 51 ventes la première année et 61 la seconde, la différence peut venir des appartements vendus autant que du marché. Sur toute la ville, où l'on compte 2 822 ventes, le prix médian a très peu bougé : 8 203 € en 2024, 8 290 € en 2025.
+
+## Ce que ces chiffres ne disent pas
+
+La base publique donne une adresse, une date, une surface et un prix. Elle ne dit rien de l'étage, de l'ascenseur, de la vue ou des travaux. Elle contient aussi des ventes très basses, sous 3 500 € le m², dont on ne connaît pas la raison.
+
+C'est pour cela que je pars de ces ventes pour estimer un bien, et que je ne m'arrête pas là. Il faut entrer dans l'appartement.
+
+## Et dans votre rue ?
+
+L'outil [les ventes autour de chez moi](/ventes-autour-de-chez-moi) affiche les ventes comparables à quelques rues de votre adresse. Vous pouvez aussi [demander une estimation](/estimation) : je viens voir le bien et je vous montre les ventes une par une.
+
+Source : DVF, data.gouv.fr, ventes du 2 janvier 2024 au 31 décembre 2025. Seules les ventes portant sur un seul appartement sont retenues.`,
+  },
 ];
 
 export const LOCAL_ARTICLES: Article[] = DRAFTS.map(({ date, ...a }) => ({
