@@ -17,7 +17,7 @@ export const Route = createFileRoute("/confidentialite")({
 
 function Confidentialite() {
   return (
-    <LegalPage title="Politique de confidentialité" updated="10 octobre 2026">
+    <LegalPage title="Politique de confidentialité" updated="29 décembre 2026">
       <div>
         <h2>Qui traite vos données</h2>
         <p>
