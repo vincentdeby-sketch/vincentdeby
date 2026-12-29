@@ -1,11 +1,13 @@
 import { useEffect } from "react";
 import { notifyVisit } from "@/lib/notify";
+import { captureSource } from "@/lib/source";
 
 // Une alerte e-mail par visite (première page vue de la session), sans cookie ni donnée personnelle.
 // Pour ne pas recevoir d'alerte pour ses propres visites : ouvrir une fois le site avec ?moi=1
 // (?moi=0 pour annuler).
 export function VisitPing() {
   useEffect(() => {
+    captureSource();
     try {
       const params = new URLSearchParams(window.location.search);
       if (params.get("moi") === "1") localStorage.setItem("no-visit-alert", "1");

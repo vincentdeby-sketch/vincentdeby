@@ -5,6 +5,7 @@ import { ArrowRight, Building2, Home as HomeIcon, Loader2 } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { PageHeader } from "@/components/site/PageHeader";
 import { AddressField } from "@/components/site/AddressField";
+import { SalesAlert } from "@/components/site/SalesAlert";
 import { CountUp } from "@/components/site/CountUp";
 import { formatDate, formatEUR } from "@/lib/domain";
 import { getNearbySales } from "@/lib/dvf";
@@ -148,6 +149,11 @@ function Tool() {
                 C'est justement le cas où une visite fait la différence. Je regarde votre bien et je vous donne un prix argumenté.
               </p>
               <button type="button" onClick={toEstimation} className="btn btn-primary mt-6">Demander une estimation</button>
+            </div>
+          )}
+          {address && (
+            <div className="mt-6">
+              <SalesAlert key={address.id} address={address.label} kind={kind} surface={s} />
             </div>
           )}
         </section>

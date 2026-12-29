@@ -31,7 +31,8 @@ function Confidentialite() {
         <p>
           Uniquement ce que vous saisissez dans les formulaires d'estimation, de projet de vente ou de
           contact : nom, e-mail, téléphone, adresse et caractéristiques du bien, calendrier de votre projet.
-          Rien d'autre n'est demandé.
+          S'y ajoutent les accords que vous donnez, avec leur date, et la provenance de votre visite (lien
+          suivi, site d'origine, page d'arrivée).
         </p>
       </div>
 
@@ -42,13 +43,19 @@ function Confidentialite() {
           projet. La base légale est votre demande (mesures précontractuelles). Vos données ne sont ni
           vendues ni louées. Elles peuvent être partagées avec Efficity, dans le cadre du mandat.
         </p>
+        <p>
+          La lettre du marché, l'alerte ventes et les appels pour vous proposer mes services reposent sur
+          votre accord. L'accord pour les appels vaut un an au plus. Vous pouvez retirer chacun d'eux à tout
+          moment et demander la preuve de votre accord à l'adresse ci-dessous.
+        </p>
       </div>
 
       <div>
         <h2>Combien de temps</h2>
         <p>
           Trois ans après le dernier échange, sauf si un mandat est signé : les durées légales de
-          conservation des documents de transaction s'appliquent alors.
+          conservation des documents de transaction s'appliquent alors. La preuve de vos accords est gardée
+          trois ans.
         </p>
       </div>
 

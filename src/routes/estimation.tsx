@@ -11,6 +11,9 @@ import { searchAddress, type AddressSuggestion } from "@/lib/address";
 import { trackLead } from "@/lib/tracking";
 import { notifyLead } from "@/lib/notify";
 import { DRAFT_KEY } from "@/lib/estimation-draft";
+import { ACCORD_MAIL, ACCORD_TELEPHONE, HORIZONS, consentRecord, leadLevel, type PhoneConsent } from "@/lib/consent";
+import { leadSource } from "@/lib/source";
+import { subscribeNewsletter } from "@/lib/newsletter";
 
 import { SITE } from "@/lib/site";
 import { ZONES } from "@/lib/zones";
@@ -70,6 +73,9 @@ type FormState = {
   contactName: string;
   contactEmail: string;
   contactPhone: string;
+  horizon: string;
+  phoneConsent: PhoneConsent;
+  mailConsent: boolean;
 };
 
 const INITIAL: FormState = {
@@ -80,6 +86,7 @@ const INITIAL: FormState = {
   parking: "", outdoor: [], exposure: "", view: "", coproFees: "", coproSyndic: false,
   proximity: [], nuisances: "",
   contactName: "", contactEmail: "", contactPhone: "",
+  horizon: "", phoneConsent: "", mailConsent: false,
 };
 
 const STORAGE_KEY = DRAFT_KEY;
@@ -121,7 +128,8 @@ function Estimation() {
     }
   }, []);
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    // Formulaire encore vierge : ne pas écraser l'adresse transmise par une autre page.
+    if (typeof window === "undefined" || form === INITIAL) return;
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(form));
   }, [form]);
 
@@ -131,13 +139,15 @@ function Estimation() {
     if (step === 0) return !!form.address;
     if (step === 1) return !!form.propertyType;
     if (step === 2) return form.surface.trim().length > 0;
-    if (step === 3) return z.string().trim().min(2).safeParse(form.contactName).success && z.string().trim().email().safeParse(form.contactEmail).success;
+    if (step === 3) return !!form.horizon && z.string().trim().min(2).safeParse(form.contactName).success && z.string().trim().email().safeParse(form.contactEmail).success;
     return true;
   }, [step, form]);
 
   const submit = async () => {
     setError(null);
     setSending(true);
+    // Sans numéro, l'accord téléphonique n'a pas d'objet.
+    const phoneConsent = form.contactPhone.trim() ? form.phoneConsent : "";
     const { error } = await supabase.from("estimations").insert({
       address: form.address!.display,
       latitude: form.address!.lat,
@@ -151,6 +161,8 @@ function Estimation() {
         exposure: form.exposure, view: form.view, coproFees: form.coproFees,
         coproSyndic: form.coproSyndic, proximity: form.proximity, nuisances: form.nuisances,
         city: form.address?.city, postcode: form.address?.postcode,
+        projet: form.horizon, niveau: leadLevel(form.horizon), source: leadSource(),
+        ...consentRecord(phoneConsent, form.mailConsent),
       },
       contact_name: form.contactName,
       contact_email: form.contactEmail,
@@ -162,6 +174,8 @@ function Estimation() {
       return;
     }
     trackLead("estimation");
+    // Accord mail donné : inscription à la lettre du marché.
+    if (form.mailConsent) void subscribeNewsletter({ data: form.contactEmail }).catch(() => {});
     const TYPE_LABELS: Record<string, string> = { appartement: "Appartement", maison: "Maison", terrain: "Terrain", local_commercial: "Local commercial" };
     void notifyLead({
       data: {
@@ -169,7 +183,12 @@ function Estimation() {
         name: form.contactName,
         email: form.contactEmail,
         phone: form.contactPhone,
+        level: leadLevel(form.horizon),
         fields: {
+          Projet: form.horizon,
+          "Accord pour être démarché par téléphone": phoneConsent || "sans réponse",
+          "Accord mail": form.mailConsent ? "oui" : "non",
+          Source: leadSource(),
           Adresse: form.address?.display,
           Type: TYPE_LABELS[form.propertyType ?? ""] ?? form.propertyType,
           Surface: form.surface ? `${form.surface} m²` : "",
@@ -539,8 +558,35 @@ function StepContact({ form, update }: { form: FormState; update: <K extends key
         <Field label="Email"><input type="email" autoComplete="email" value={form.contactEmail} onChange={(e) => update("contactEmail", e.target.value)} className={inputCls} required /></Field>
         <Field label="Téléphone (facultatif)"><input type="tel" autoComplete="tel" value={form.contactPhone} onChange={(e) => update("contactPhone", e.target.value)} className={inputCls} /></Field>
       </div>
+      <fieldset>
+        <legend className="mb-2 text-sm font-medium">Quand pensez-vous vendre ?</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {HORIZONS.map((h) => (
+            <button key={h} type="button" aria-pressed={form.horizon === h} onClick={() => update("horizon", h)} className="choice !p-4 text-sm">{h}</button>
+          ))}
+        </div>
+      </fieldset>
+      {form.contactPhone.trim() !== "" && (
+        <fieldset>
+          <legend className="text-sm leading-relaxed text-muted-foreground">{ACCORD_TELEPHONE}</legend>
+          <div className="mt-3 flex gap-6">
+            {(["oui", "non"] as const).map((v) => (
+              <label key={v} className="flex items-center gap-2 text-sm">
+                <input type="radio" name="accord-telephone" value={v} checked={form.phoneConsent === v} onChange={() => update("phoneConsent", v)} className="h-4 w-4 accent-[var(--brand)]" />
+                {v === "oui" ? "Oui" : "Non"}
+              </label>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">Facultatif. Quelle que soit votre réponse, je peux vous rappeler au sujet de cette estimation.</p>
+        </fieldset>
+      )}
+      <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+        <input type="checkbox" checked={form.mailConsent} onChange={(e) => update("mailConsent", e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[var(--brand)]" />
+        <span>{ACCORD_MAIL} (facultatif)</span>
+      </label>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Ces informations servent uniquement à préparer votre estimation et à vous recontacter.
+        Ces informations servent à préparer votre estimation et à vous recontacter à ce sujet, ainsi
+        qu'aux envois ou aux appels que vous acceptez ci-dessus.
         Elles ne sont ni vendues ni cédées.{" "}
         <Link to="/confidentialite" className="underline underline-offset-2">Politique de confidentialité</Link>
       </p>
@@ -566,6 +612,7 @@ function StepSummary({ form }: { form: FormState }) {
     ["Charges copro", form.coproFees ? `${form.coproFees} €/mois` : undefined],
     ["Proximité", form.proximity.join(", ") || undefined],
     ["Nuisances", form.nuisances || undefined],
+    ["Projet", form.horizon || undefined],
     ["Contact", `${form.contactName} · ${form.contactEmail}${form.contactPhone ? ` · ${form.contactPhone}` : ""}`],
   ];
   return (

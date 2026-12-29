@@ -51,10 +51,11 @@ function allow(max: number) {
 }
 
 type Lead = {
-  kind: "estimation" | "projet" | "alerte" | "newsletter";
+  kind: "estimation" | "projet" | "alerte" | "newsletter" | "ventes";
   name?: string;
   email?: string;
   phone?: string;
+  level?: string;
   fields: Record<string, string | number | boolean | null | undefined>;
 };
 
@@ -63,13 +64,14 @@ const TITLES: Record<Lead["kind"], string> = {
   projet: "Nouveau formulaire « Préparons votre vente »",
   alerte: "Nouvelle alerte acquéreur",
   newsletter: "Nouvelle inscription à la lettre du marché",
+  ventes: "Nouvelle alerte ventes du secteur",
 };
 
 export const notifyLead = createServerFn({ method: "POST" })
   .inputValidator((d: Lead) => {
     if (!d || !(d.kind in TITLES)) throw new Error("Type inconnu");
     const fields = Object.fromEntries(Object.entries(d.fields ?? {}).slice(0, 40).map(([k, v]) => [String(k).slice(0, 60), String(v ?? "").slice(0, 2000)]));
-    return { ...d, name: d.name?.slice(0, 120), email: d.email?.slice(0, 200), phone: d.phone?.slice(0, 40), fields };
+    return { ...d, name: d.name?.slice(0, 120), email: d.email?.slice(0, 200), phone: d.phone?.slice(0, 40), level: d.level?.slice(0, 20), fields };
   })
   .handler(async ({ data }) => {
     if (!allow(120)) return { ok: false };
@@ -83,7 +85,7 @@ export const notifyLead = createServerFn({ method: "POST" })
     ];
     const footer = data.email ? "Répondez directement à cet e-mail pour écrire au contact." : "";
     const ok = await send({
-      subject: `${title}${who ? ` : ${who}` : ""}`,
+      subject: `${data.level ? `[${data.level}] ` : ""}${title}${who ? ` : ${who}` : ""}`,
       html: card(title, rows, footer),
       text: `${title}\n${rows.map(([k, v]) => `${k} : ${v ?? ""}`).join("\n")}`,
       replyTo: data.email && /\S+@\S+\.\S+/.test(data.email) ? data.email : undefined,
