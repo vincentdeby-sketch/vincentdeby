@@ -577,7 +577,7 @@ function StepContact({ form, update }: { form: FormState; update: <K extends key
               </label>
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">Facultatif. Quelle que soit votre réponse, je peux vous rappeler au sujet de cette estimation.</p>
+          <p className="mt-2 text-xs text-muted-foreground">Facultatif. Sans votre accord préalable, je n'ai pas le droit de vous appeler à des fins commerciales. Je peux seulement vous rappeler au sujet de cette estimation.</p>
         </fieldset>
       )}
       <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
