@@ -861,24 +861,48 @@ $('#save').onclick = async () => {
 };
 const UPLINK = 'https://eapi.pcloud.com/uploadtolink?code=IGG7ZzT0foo9Ev14h7WdOKQtyLya9YkQV&names=Prompteur';
 function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; }
-let sentName = '', lastBlob = null;
-function autoSend() {
-  const b = blob || lastBlob; if (!b) return; lastBlob = b;
-  const ext = b.type.includes('webm') ? 'webm' : 'mp4';
-  sentName = `REEL_${String(D[i].n).padStart(2, '0')}_${stamp()}.${ext}`;
-  const fd = new FormData(); fd.append('file', b, sentName);
-  const x = new XMLHttpRequest();
-  $('#send').style.display = 'none'; $('#bar2').style.width = '0';
-  $('#sendst').textContent = 'Envoi à Claude… 0 %'; $('#sendst').style.color = '#fff';
-  x.upload.onprogress = e => { if (e.lengthComputable) { const p = Math.round(e.loaded / e.total * 100); $('#bar2').style.width = p + '%'; $('#sendst').textContent = 'Envoi à Claude… ' + p + ' %'; } };
-  x.onload = () => {
-    let ok = false; try { ok = JSON.parse(x.responseText).result === 0; } catch(e) {}
-    if (ok) { lastBlob = null; $('#bar2').style.width = '100%'; $('#sendst').textContent = '✓ Envoyé. Montage et publication automatiques.'; $('#sendst').style.color = '#9fd88a'; }
-    else { $('#sendst').textContent = "L'envoi a échoué (" + x.status + ")."; $('#sendst').style.color = '#ff8a80'; $('#send').style.display = 'block'; }
-  };
-  x.onerror = () => { $('#sendst').textContent = "Pas de connexion : l'envoi a échoué."; $('#sendst').style.color = '#ff8a80'; $('#send').style.display = 'block'; };
-  x.open('POST', UPLINK); x.send(fd);
-  sendLog(sentName);
+let sentName = '', lastBlob = null, sending = false, rescued = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// Un essai d'envoi. Renvoie null si pCloud a bien recu le fichier, sinon la cause en clair.
+function sendOnce(b, name) {
+  return new Promise(res => {
+    const fd = new FormData(); fd.append('file', b, name);
+    const x = new XMLHttpRequest(); let moved = performance.now();
+    const watch = setInterval(() => { if (performance.now() - moved > 45000) { clearInterval(watch); x.abort(); res('la connexion est bloquée'); } }, 2000);
+    const end = r => { clearInterval(watch); res(r); };
+    x.upload.onprogress = e => { moved = performance.now(); if (e.lengthComputable) { const p = Math.round(e.loaded / e.total * 100); $('#bar2').style.width = p + '%'; $('#sendst').textContent = 'Envoi à Claude… ' + p + ' %'; } };
+    x.onload = () => {
+      let j = null; try { j = JSON.parse(x.responseText); } catch(e) {}
+      end(j && j.result === 0 ? null : 'réponse de pCloud : ' + (j ? j.result + ' ' + (j.error || '') : x.status));
+    };
+    x.onerror = () => end(navigator.onLine === false ? 'pas de connexion internet' : 'le navigateur a bloqué l\'envoi vers pCloud (bloqueur, VPN ou page ouverte ailleurs que sur vincentimmo.com)');
+    try { x.open('POST', UPLINK); x.send(fd); } catch (e) { end(e.message || e.name); }
+  });
+}
+async function autoSend() {
+  const b = blob || lastBlob; if (!b || sending) return; sending = true;
+  if (b !== lastBlob) { lastBlob = b; rescued = false; const ext = b.type.includes('webm') ? 'webm' : 'mp4'; sentName = `REEL_${String(D[i].n).padStart(2, '0')}_${stamp()}.${ext}`; }
+  const name = sentName; let why = null;
+  $('#send').style.display = 'none'; $('#sendst').style.color = '#fff';
+  for (let k = 1; k <= 3; k++) {
+    $('#bar2').style.width = '0'; $('#sendst').textContent = k === 1 ? 'Envoi à Claude… 0 %' : `Nouvel essai (${k} sur 3)…`;
+    why = await sendOnce(b, name);
+    if (!why) break;
+    lg('envoi ' + k + ' : ' + why);
+    if (k < 3) await wait(k * 2500);
+  }
+  sending = false;
+  if (!why) {
+    if (lastBlob === b) lastBlob = null;
+    $('#bar2').style.width = '100%'; $('#sendst').textContent = '✓ Envoyé. Montage et publication automatiques.'; $('#sendst').style.color = '#9fd88a';
+    sendLog(name); return;
+  }
+  let extra = ' Touche « Enregistrer dans Photos », puis dépose le fichier dans pCloud › REELS_FACECAM.';
+  if (!rescued && !/iPhone|iPad|Android/i.test(navigator.userAgent)) {
+    rescued = true;
+    try { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); extra = ` La vidéo est dans tes Téléchargements (${name}). Dépose-la dans pCloud › REELS_FACECAM.`; } catch(e) {}
+  }
+  $('#sendst').textContent = "L'envoi a échoué : " + why + '.' + extra; $('#sendst').style.color = '#ff8a80'; $('#send').style.display = 'block';
 }
 $('#send').onclick = () => autoSend();
 async function oldShare() {
