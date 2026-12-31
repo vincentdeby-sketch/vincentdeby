@@ -582,6 +582,57 @@ L'outil [les ventes autour de chez moi](/ventes-autour-de-chez-moi) affiche les 
 
 Source : DVF, data.gouv.fr, ventes du 2 janvier 2024 au 31 décembre 2025. Seules les ventes portant sur un seul appartement sont retenues.`,
   },
+  {
+    slug: "dpe-2027-chauffage-electrique-vente",
+    category: "Vendre",
+    date: "2026-12-31T08:00:00Z",
+    title: "DPE 2027 et chauffage électrique : ce qui change pour vendre",
+    excerpt:
+      "Au 1er janvier 2027, le DPE compte l'électricité autrement. Comment mettre votre étiquette à jour gratuitement avant de vendre, et quand rien ne bouge.",
+    content: `À partir du 1er janvier 2027, certains appartements peuvent gagner une classe au DPE sans qu'on y ait changé une ampoule. L'État modifie la façon de compter l'électricité dans le calcul. Si vous vendez un logement chauffé à l'électricité à Boulogne ou dans les communes voisines, vérifiez votre étiquette avant de publier l'annonce.
+
+## Ce qui change dans le calcul
+
+Le DPE ne note pas les kilowattheures de votre facture. Il les convertit en « énergie primaire », avec un coefficient propre à l'électricité. Ce coefficient était de 2,3 jusqu'à la fin de 2025, puis de 1,9 en 2026. Il passe à 1,7 le 1er janvier 2027.
+
+Prenons 100 kWh d'électricité consommés dans un logement. Le DPE en comptait 230 en 2025 et 190 en 2026. Il en comptera 170 en 2027, soit environ 10 % de moins qu'en 2026 et 26 % de moins qu'en 2025. Le logement, lui, consomme toujours autant.
+
+## Qui peut gagner une classe
+
+Sont concernés les logements qui utilisent l'électricité pour le chauffage, l'eau chaude ou la climatisation. Le gain n'est pas automatique : il faut être assez près du seuil de la classe supérieure. Selon Service-Public, il est en général d'une classe, et de deux dans de rares cas, pour de petits logements. Aucune étiquette ne baissera à cause de ce changement.
+
+Les petites surfaces comptent beaucoup ici. En 2024 et 2025, 963 des 2 822 ventes d'appartements que j'ai retenues à Boulogne portaient sur 40 m² ou moins, soit un peu plus d'une sur trois. La base publique des ventes n'indique pas le mode de chauffage. Je ne peux donc pas vous dire combien de ces appartements changeront de lettre.
+
+À l'échelle du pays, le service statistique du ministère de la Transition écologique estime que les résidences principales classées F ou G passeraient de 3,1 à 2,8 millions avec le calcul de 2027.
+
+## Quand rien ne bouge
+
+Si votre immeuble a un chauffage collectif au gaz et que votre eau chaude vient de la même chaudière, n'attendez presque rien de cette réforme. Seule la part d'électricité est recalculée.
+
+Il y a une deuxième limite. Le DPE donne deux notes, l'une pour l'énergie, l'autre pour les émissions de gaz à effet de serre, et retient la plus mauvaise. Si c'est la seconde qui vous pénalise, le nouveau coefficient n'y change rien.
+
+## Mettre son étiquette à jour
+
+Un DPE en cours de validité n'a pas besoin d'être refait. Si le nouveau calcul améliore votre classe, vous pourrez télécharger gratuitement une attestation à partir du 1er janvier 2027, sans nouvelle visite du diagnostiqueur :
+
+- prenez le numéro de votre DPE, inscrit sur le rapport ;
+- saisissez-le sur le site de l'Observatoire DPE-Audit de l'Ademe ;
+- si la classe change, téléchargez l'attestation et joignez-la au DPE d'origine.
+
+La nouvelle étiquette reste valable jusqu'à la date de fin du DPE initial. Elle ne le prolonge pas. Et si votre diagnostic a été fait avant le 1er juillet 2021, il n'est plus valable : il faut en commander un nouveau.
+
+## Ce que cela change pour une vente
+
+L'étiquette figure dans l'annonce, et le DPE est annexé à la promesse de vente. Mieux vaut donc faire la vérification avant la mise en ligne. Si votre bien est déjà en vente, faites corriger l'annonce dès que vous avez l'attestation. Si une promesse est signée ou sur le point de l'être, demandez au notaire comment joindre le document.
+
+Pour un acheteur qui veut louer, la lettre a des conséquences directes. Les logements classés G ne peuvent plus être mis en location depuis le 1er janvier 2025, et les F suivront en 2028. Le Parlement examine un projet de loi qui pourrait assouplir ces règles. Au 31 décembre 2026, il n'est pas définitivement adopté : je m'en tiens donc au droit en vigueur à cette date.
+
+Je ne vous dirai pas qu'une lettre gagnée vaut tant d'euros. Un acheteur sérieux demandera aussi les factures et l'état des fenêtres, et le nouveau coefficient n'y touche pas. Quand j'estime un appartement, je regarde l'étiquette et ce qu'il y a derrière.
+
+Pour les autres règles, audit compris, voyez [ce que l'étiquette énergie change dans une vente](/actualites/dpe-vente-ce-que-change-etiquette-energie). Et si vous vous demandez ce que vaut votre bien avec sa nouvelle étiquette, [demandez une estimation](/estimation) : je viens le voir, DPE en main.
+
+Sources, consultées le 31 décembre 2026 : [Service-Public](https://www.service-public.gouv.fr/particuliers/actualites/A18446), 1er septembre 2026, qui renvoie à l'arrêté du 19 août 2026 ; [info.gouv.fr](https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027), « Ce qui change en janvier 2027 » ; [Notaires du Grand Paris](https://paris.notaires.fr/fr/actualites/dpe-et-chauffage-electrique-comment-ameliorer-son-etiquette-sans-faire-de-travaux), 15 octobre 2026 ; [service statistique du ministère de la Transition écologique](https://www.statistiques.developpement-durable.gouv.fr/le-parc-de-logements-par-classe-de-performance-energetique-au-1er-janvier-2026), 9 décembre 2026 ; [Anil](https://www.anil.org/aj-dpe/), analyse à jour au 29 août 2025, pour la double note ; [Anil](https://www.anil.org/parole-expert-logement-vente-diagnostic-energetique/), page à jour au 4 avril 2023, pour les obligations du vendeur ; [Sénat](https://www.senat.fr/dossier-legislatif/pjl25-801.html), dossier du projet de loi logement ; DVF, data.gouv.fr, ventes d'un seul appartement en 2024 et 2025.`,
+  },
 ];
 
 export const LOCAL_ARTICLES: Article[] = DRAFTS.map(({ date, ...a }) => ({
